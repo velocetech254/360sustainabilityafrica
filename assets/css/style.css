@@ -154,5 +154,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   .article-details[open]>summary,.project-details[open]>summary,.reader-footer-actions .btn{width:100%;justify-content:center;text-align:center}
   .project-gallery{grid-template-columns:1fr}
 }
-@media(max-width:700px){.why-video{object-position:62% center}}
+@media(max-width:700px){
+  .trust .wrap{display:grid;grid-template-columns:1fr;gap:0;padding-top:10px;padding-bottom:10px}
+  .trust .wrap span{padding:7px 0;text-align:left}
+  .trust .wrap span+span{border-top:1px solid rgba(220,235,227,.16)}
+  .why-video{object-position:62% center}
+}
 @media(prefers-reduced-motion:reduce){.why-video{display:none}}
