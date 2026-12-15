@@ -26,11 +26,6 @@ formStatus.textContent='Your message could not be sent. Please try again.';
 }
 document.querySelectorAll('.bg').forEach(function(bg){var s=bg.querySelectorAll('.slide'),i=0;
 setInterval(function(){s[i].classList.remove('on');i=(i+1)%s.length;s[i].classList.add('on')},6000)});
-var whyBackground=document.querySelector('.why-background');
-if(whyBackground&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-var whySlides=whyBackground.querySelectorAll('.why-slide'),whyIndex=0;
-setInterval(function(){whySlides[whyIndex].classList.remove('on');whyIndex=(whyIndex+1)%whySlides.length;whySlides[whyIndex].classList.add('on')},3000);
-}
 var shareDestinations={
 x:function(title,url){return 'https://twitter.com/intent/tweet?text='+encodeURIComponent(title)+'&url='+encodeURIComponent(url)},
 linkedin:function(title,url){return 'https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(url)},
