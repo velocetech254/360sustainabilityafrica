@@ -2,6 +2,28 @@
 var b=document.querySelector('.burger'),n=document.querySelector('.nav');
 b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 n.addEventListener('click',function(e){if(e.target.tagName==='A')n.classList.remove('open')});
+var contactForm=document.querySelector('.form[action^="https://formsubmit.co/"]');
+if(contactForm){
+var submitButton=contactForm.querySelector('#submitBtn'),formStatus=contactForm.querySelector('#formStatus'),redirectInput=contactForm.querySelector('input[name="_next"]');
+contactForm.addEventListener('submit',function(event){
+event.preventDefault();
+submitButton.disabled=true;
+formStatus.textContent='Sending...';
+fetch(contactForm.action.replace('https://formsubmit.co/','https://formsubmit.co/ajax/'),{
+method:'POST',
+body:new FormData(contactForm),
+headers:{'Accept':'application/json'}
+}).then(function(response){
+return response.json().then(function(data){
+if(!response.ok||!(data.success===true||data.success==='true'))throw new Error(data.message||'Form submission failed.');
+window.location.assign(redirectInput.value);
+});
+}).catch(function(){
+submitButton.disabled=false;
+formStatus.textContent='Your message could not be sent. Please try again.';
+});
+});
+}
 document.querySelectorAll('.bg').forEach(function(bg){var s=bg.querySelectorAll('.slide'),i=0;
 setInterval(function(){s[i].classList.remove('on');i=(i+1)%s.length;s[i].classList.add('on')},6000)});
 var whyBackground=document.querySelector('.why-background');
