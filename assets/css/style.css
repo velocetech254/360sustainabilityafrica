@@ -88,7 +88,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .map-wrap iframe{width:100%;height:100%;border:0}
 
 .why-section{isolation:isolate;overflow:hidden}
-.why-background{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--gd) url('../images/why%20chose%20us/nema-compliant-delivery.jpg') center/cover no-repeat}
+.why-background{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--gd) url('/assets/images/why-choose-us/nema-compliant-delivery.jpg') center/cover no-repeat}
 .why-background:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,34,25,.35) 0%,rgba(12,34,25,.22) 100%)}
 .why-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .why-section .wrap{position:relative;z-index:1}
@@ -154,4 +154,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   .article-details[open]>summary,.project-details[open]>summary,.reader-footer-actions .btn{width:100%;justify-content:center;text-align:center}
   .project-gallery{grid-template-columns:1fr}
 }
+@media(max-width:700px){.why-video{object-position:62% center}}
 @media(prefers-reduced-motion:reduce){.why-video{display:none}}
