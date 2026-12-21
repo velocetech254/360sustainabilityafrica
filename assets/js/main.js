@@ -126,4 +126,11 @@ detailsSelector:'.project-details',
 itemLabel:'project',
 closeText:'Back to all projects'
 });
+setupReaderCollection({
+gridSelector:'.leadership-grid',
+cardSelector:'.leader-card',
+detailsSelector:'.leader-details',
+itemLabel:'leader',
+closeText:'Back to all leaders'
+});
 })();

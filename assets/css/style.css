@@ -143,6 +143,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .btn.outline{background:transparent;color:var(--gd)!important;border-color:var(--gd)}
 .btn.outline:hover{background:var(--gd);color:#fff!important}
 .insight-card[hidden],.project-card[hidden]{display:none}
+.leadership-page{font-family:Nunito,system-ui,sans-serif}
+.leadership-page h1,.leadership-page h2,.leadership-page h3,.leadership-page h4{font-family:Nunito,system-ui,sans-serif;font-weight:800}
+.leadership-page .btn{font-family:Nunito,system-ui,sans-serif;font-weight:800}
+.leader-card>img{height:240px;object-position:center 25%}
+.leader-card.is-open>img{height:clamp(280px,44vw,460px)}
+.leader-card .insight-content h3{margin:0 0 6px}
+.leader-role{color:var(--gd);font-weight:800;line-height:1.4;margin-bottom:10px}
+.leadership-page .article-body p{margin-bottom:14px}
 @media(max-width:900px){
   .phead{min-height:250px}
   .phead .in{padding-top:58px;padding-bottom:58px}
