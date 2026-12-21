@@ -131,6 +131,6 @@ gridSelector:'.leadership-grid',
 cardSelector:'.leader-card',
 detailsSelector:'.leader-details',
 itemLabel:'leader',
-closeText:'Back to all leaders'
+closeText:'Back to all Profiles'
 });
 })();
