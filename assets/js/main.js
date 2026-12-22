@@ -26,18 +26,13 @@ formStatus.textContent='Your message could not be sent. Please try again.';
 }
 var heroVideos=Array.from(document.querySelectorAll('.hero-video'));
 if(heroVideos.length===2){
-var loopStart=2.1,fadeDuration=250,activeVideo=heroVideos[0],standbyVideo=heroVideos[1],transitioning=false;
+var loopStart=2.1,fadeDuration=250,fadeLead=0.35,activeVideo=heroVideos[0],standbyVideo=heroVideos[1],transitioning=false;
 function handleHeroVideoTime(video){
 if(video.duration<=loopStart){console.error('The home hero video is too short to start at 2.1 seconds.');return}
 if(video===activeVideo&&video.currentTime>=loopStart&&!video.classList.contains('is-active')){
 video.classList.add('is-active');
 }
-if(video!==activeVideo&&video.currentTime>=loopStart&&video.dataset.ready!=='true'){
-video.pause();
-video.dataset.ready='true';
-return;
-}
-if(video!==activeVideo||transitioning||activeVideo.duration-activeVideo.currentTime>0.35||standbyVideo.dataset.ready!=='true')return;
+if(video!==activeVideo||transitioning||activeVideo.duration-activeVideo.currentTime>fadeLead||standbyVideo.dataset.ready!=='true')return;
 transitioning=true;
 standbyVideo.play().then(function(){
 var previousVideo=activeVideo;
@@ -48,9 +43,7 @@ standbyVideo.classList.remove('is-active');
 window.setTimeout(function(){
 standbyVideo.pause();
 standbyVideo.dataset.ready='false';
-standbyVideo.currentTime=0;
-playHeroVideo(standbyVideo);
-transitioning=false;
+seekHeroVideo(standbyVideo,function(){standbyVideo.dataset.ready='true';transitioning=false});
 },fadeDuration);
 }).catch(function(error){
 transitioning=false;
@@ -71,12 +64,54 @@ window.requestAnimationFrame(frame);
 function playHeroVideo(video){
 video.play().catch(function(error){console.error('Could not play the home hero video.',error)});
 }
-heroVideos.forEach(function(video){
+function seekHeroVideo(video,onReady){
+if(video.readyState<1){
+video.addEventListener('loadedmetadata',function(){seekHeroVideo(video,onReady)},{once:true});
+return;
+}
+if(video.duration<=loopStart){console.error('The home hero video is too short to start at 2.1 seconds.');return}
+var seekAttempts=0;
+function playToLoopStart(){
+video.currentTime=0;
+video.play().then(function(){
+function waitForLoopStart(){
+if(video.currentTime>=loopStart){
+video.pause();
+onReady();
+return;
+}
+window.requestAnimationFrame(waitForLoopStart);
+}
+window.requestAnimationFrame(waitForLoopStart);
+}).catch(function(error){console.error('Could not prepare the home hero video.',error)});
+}
+function onSeeked(){
+if(Math.abs(video.currentTime-loopStart)>0.05){
+if(seekAttempts>=3){
+video.removeEventListener('seeked',onSeeked);
+playToLoopStart();
+return;
+}
+seekAttempts++;
+video.currentTime=loopStart;
+return;
+}
+video.removeEventListener('seeked',onSeeked);
+onReady();
+}
+video.addEventListener('seeked',onSeeked);
+video.currentTime=loopStart;
+if(!video.seeking&&Math.abs(video.currentTime-loopStart)<=0.05)onSeeked();
+}
+heroVideos.forEach(function(video,index){
 video.muted=true;
 video.preload='auto';
 video.dataset.ready='false';
 video.addEventListener('playing',function(){monitorHeroVideo(video)});
-playHeroVideo(video);
+seekHeroVideo(video,function(){
+if(index===0){playHeroVideo(video)}
+else{video.dataset.ready='true'}
+});
 });
 }
 document.querySelectorAll('.bg').forEach(function(bg){var s=bg.querySelectorAll('.slide'),i=0;if(s.length<2)return;

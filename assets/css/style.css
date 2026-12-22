@@ -38,7 +38,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 
 /* Consistent, polished page surfaces */
 .phead{min-height:300px;background:var(--ink)}
-.phead:before{content:"";position:absolute;z-index:1;right:6%;top:0;bottom:0;margin:auto;width:min(210px,30vw);aspect-ratio:1;background:url('/assets/images/favicon.png') center/contain no-repeat;opacity:.28;pointer-events:none;animation:spin 80s linear infinite}
+.phead:before{content:"";position:absolute;z-index:1;right:6%;top:0;bottom:0;margin:auto;width:min(210px,30vw);aspect-ratio:1;background:url('/assets/images/favicon.png') center/contain no-repeat;opacity:.36;pointer-events:none;animation:spin 24s linear infinite}
 .phead .bg:after{background:
   linear-gradient(110deg,rgba(8,32,24,.94) 0%,rgba(8,32,24,.76) 48%,rgba(19,154,14,.18) 100%),
   radial-gradient(circle at 82% 20%,rgba(63,169,201,.25),transparent 32%)}
