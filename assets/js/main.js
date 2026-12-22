@@ -24,6 +24,61 @@ formStatus.textContent='Your message could not be sent. Please try again.';
 });
 });
 }
+var heroVideos=Array.from(document.querySelectorAll('.hero-video'));
+if(heroVideos.length===2){
+var loopStart=2.1,fadeDuration=250,activeVideo=heroVideos[0],standbyVideo=heroVideos[1],transitioning=false;
+function handleHeroVideoTime(video){
+if(video.duration<=loopStart){console.error('The home hero video is too short to start at 2.1 seconds.');return}
+if(video===activeVideo&&video.currentTime>=loopStart&&!video.classList.contains('is-active')){
+video.classList.add('is-active');
+}
+if(video!==activeVideo&&video.currentTime>=loopStart&&video.dataset.ready!=='true'){
+video.pause();
+video.dataset.ready='true';
+return;
+}
+if(video!==activeVideo||transitioning||activeVideo.duration-activeVideo.currentTime>0.35||standbyVideo.dataset.ready!=='true')return;
+transitioning=true;
+standbyVideo.play().then(function(){
+var previousVideo=activeVideo;
+activeVideo=standbyVideo;
+standbyVideo=previousVideo;
+activeVideo.classList.add('is-active');
+standbyVideo.classList.remove('is-active');
+window.setTimeout(function(){
+standbyVideo.pause();
+standbyVideo.dataset.ready='false';
+standbyVideo.currentTime=0;
+playHeroVideo(standbyVideo);
+transitioning=false;
+},fadeDuration);
+}).catch(function(error){
+transitioning=false;
+console.error('Could not continue the home hero video loop.',error);
+});
+}
+function monitorHeroVideo(video){
+if(video.dataset.monitoring==='true')return;
+video.dataset.monitoring='true';
+function frame(){
+if(video.paused){video.dataset.monitoring='false';return}
+handleHeroVideoTime(video);
+if(video.paused){video.dataset.monitoring='false';return}
+window.requestAnimationFrame(frame);
+}
+window.requestAnimationFrame(frame);
+}
+function playHeroVideo(video){
+video.play().catch(function(error){console.error('Could not play the home hero video.',error)});
+}
+heroVideos.forEach(function(video){
+video.muted=true;
+video.preload='auto';
+video.dataset.ready='false';
+video.addEventListener('playing',function(){monitorHeroVideo(video)});
+playHeroVideo(video);
+});
+}
 document.querySelectorAll('.bg').forEach(function(bg){var s=bg.querySelectorAll('.slide'),i=0;if(s.length<2)return;
 setInterval(function(){s[i].classList.remove('on');i=(i+1)%s.length;s[i].classList.add('on')},6000)});
 var shareDestinations={
